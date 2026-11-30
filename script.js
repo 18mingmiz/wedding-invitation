@@ -67,7 +67,7 @@
       if(!Kakao.isInitialized()) Kakao.init(cfg.KAKAO_JS_KEY);
       Kakao.Share.sendDefault({
         objectType:"feed",
-        content:{title:"이재동 · 황은실 백년가약",description:"2027년 3월 7일 일요일 오후 1시 · 경주 황룡원",imageUrl:new URL("assets/main.jpg",url).href,link:{mobileWebUrl:url,webUrl:url}},
+        content:{title:"이재동 · 황은실 백년가약",description:"2027년 3월 7일 일요일 오후 1시 · 경주 황룡원",imageUrl:new URL("assets/main.jpg?v=4",url).href,link:{mobileWebUrl:url,webUrl:url}},
         buttons:[{title:"청첩장 보기",link:{mobileWebUrl:url,webUrl:url}}]
       });
     } else if(navigator.share) {
