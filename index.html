@@ -101,7 +101,7 @@
     <div class="thin-rule"></div>
     <p>원활한 예식 준비를 위해 참석 여부를 알려주시면 감사하겠습니다.</p>
     <form id="rsvp-form">
-      <label>성함<input name="name" maxlength="40" required></label>
+      <fieldset class="name-field"><legend>성함</legend><input name="name" maxlength="40" required autocomplete="name" aria-label="성함"></fieldset>
       <fieldset><legend>참석 여부</legend>
         <label class="radio"><input type="radio" name="attendance" value="참석" required> 참석</label>
         <label class="radio"><input type="radio" name="attendance" value="불참"> 불참</label>
