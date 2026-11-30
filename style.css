@@ -7,7 +7,6 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
 .ducks{display:block;width:100%;max-width:none;height:auto;object-fit:cover;margin:0 auto 30px}
 .intro .rule{height:1px;background:var(--line);width:78%;margin:0 auto}
 .intro .date-line,.intro .place-line,.intro .couple,.intro .greeting{margin-left:30px;margin-right:30px}
-.intro .greeting{margin-left:auto;margin-right:auto;text-align:center}
 .date-line{font-size:13px;letter-spacing:.05em;margin:20px 0 4px}
 .place-line{font-size:13px;margin:0 0 20px}
 .couple{display:flex;justify-content:center;gap:46px;margin:28px auto 42px}
@@ -18,7 +17,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
 .role{font-size:12px;margin:0 0 2px;color:var(--muted)}
 .person-name{font-size:18px;margin:0}
 .parents{font-size:10px;margin:10px 0 0;color:var(--muted)}
-.greeting{font-size:12px;line-height:2.15;margin:0 auto;max-width:360px;word-break:keep-all}
+.greeting{font-size:12px;line-height:2.15;margin:0 auto;max-width:360px;word-break:keep-all;text-align:center!important;width:calc(100% - 60px)}
 .full-photo{display:block;width:100%;height:auto;margin:0}
 .map-section,.account-section,.guestbook-section,.rsvp-section{text-align:center;padding:48px 30px 52px}
 h2{font-size:16px;font-weight:400;margin:0 0 20px}
@@ -55,21 +54,21 @@ legend{font-size:12px;padding:0 5px}
 .radio{display:inline-flex;align-items:center;gap:6px;margin:4px 18px 0 0}
 .radio input{width:auto;margin:0}
 .rsvp-section>p{font-size:11px;color:var(--muted)}
-/* RSVP: 성함 입력칸과 참석 여부 선택을 각각 테두리 안에 배치하고 중앙 정렬 */
-.rsvp-section form{max-width:360px;margin:22px auto 0;text-align:center}
-.rsvp-section .name-field{min-width:0;border:1px solid var(--line);padding:14px 22px 18px;margin:0 0 14px;text-align:center}
-.rsvp-section .name-field legend{margin:0 auto;padding:0 12px;text-align:center;font-size:12px}
-.rsvp-section .name-field input{display:block;width:100%;height:44px;margin:0 auto;text-align:center;border:0;outline:0;background:transparent;padding:10px;font:13px var(--serif);box-shadow:none}
-.rsvp-section fieldset{min-width:0;border:1px solid var(--line);padding:14px 12px 16px;margin:0 0 16px;text-align:center}
-.rsvp-section legend{margin:0 auto;padding:0 10px;text-align:center;font-size:12px}
-.rsvp-section .radio{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:8px 12px 0;font-size:12px}
-.rsvp-section .radio input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:1px solid var(--line);border-radius:50%;background:transparent;margin:0;display:inline-grid;place-content:center}
-.rsvp-section .radio input::before{content:"";width:8px;height:8px;border-radius:50%;transform:scale(0);background:var(--ink)}
-.rsvp-section .radio input:checked::before{transform:scale(1)}
-.rsvp-section form button[type=submit]{width:100%;margin-top:2px}
 footer{text-align:center;padding:30px 24px 45px}
 footer p{font-size:12px;line-height:2;margin:0}
 .footer-date{letter-spacing:.12em;margin:10px 0 25px}
 #share-button{border:1px solid var(--line);background:transparent;padding:13px 22px;color:var(--ink);font:12px var(--serif)}
 [hidden]{display:none!important}
 @media(min-width:600px){body{padding:24px 0}.invitation{box-shadow:0 2px 24px #0000000a}}
+/* 인사말과 참석 회신 영역 가운데 정렬 */
+.greeting{text-align:center!important;margin-left:auto!important;margin-right:auto!important;width:calc(100% - 60px)}
+.rsvp-section form{text-align:center!important}
+.rsvp-section form>label{text-align:center!important}
+.rsvp-section form>label input{text-align:center!important}
+.rsvp-section fieldset{text-align:center!important}
+.rsvp-section fieldset legend{margin:0 auto;text-align:center}
+.rsvp-section .radio{justify-content:center}
+@media(max-width:600px){
+  .rsvp-section{padding-left:24px;padding-right:24px}
+  .rsvp-section form{width:100%;max-width:390px;margin-left:auto;margin-right:auto}
+}
