@@ -15,17 +15,99 @@
 
   const $ = (selector) => document.querySelector(selector);
 
-  // 계좌 영역 열기/닫기
-  const accountToggle = $("#account-toggle");
-  const accountDetails = $("#account-details");
+  // 방명록 표시 스타일
+  const guestbookStyle = document.createElement("style");
+  guestbookStyle.textContent = `
+    .guestbook-list {
+      width: 100%;
+    }
 
-  if (accountToggle && accountDetails) {
-    accountToggle.addEventListener("click", () => {
-      const hidden = accountDetails.hidden;
-      accountDetails.hidden = !hidden;
-      accountToggle.setAttribute("aria-expanded", String(hidden));
-    });
-  }
+    .guestbook-entry {
+      display: grid;
+      grid-template-columns: minmax(65px, 0.22fr) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(90, 78, 61, 0.18);
+      min-width: 0;
+    }
+
+    .guestbook-entry strong,
+    .guestbook-entry p,
+    .guestbook-entry time {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .guestbook-entry strong {
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .guestbook-entry p {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.6;
+    }
+
+    .guestbook-entry time {
+      white-space: nowrap;
+      font-size: 0.82em;
+      color: #81796e;
+    }
+
+    .guestbook-pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin: 20px 0 4px;
+      flex-wrap: wrap;
+    }
+
+    .guestbook-pagination button {
+      min-width: 34px;
+      min-height: 34px;
+      padding: 5px 9px;
+      border: 1px solid rgba(90, 78, 61, 0.35);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .guestbook-pagination button[aria-current="page"] {
+      background: #75664f;
+      color: #fff;
+      border-color: #75664f;
+    }
+
+    .guestbook-pagination button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    @media (max-width: 480px) {
+      .guestbook-entry {
+        grid-template-columns: 64px minmax(0, 1fr) auto;
+        gap: 7px;
+        padding: 11px 0;
+      }
+
+      .guestbook-entry time {
+        font-size: 11px;
+      }
+
+      .guestbook-entry strong,
+      .guestbook-entry p {
+        font-size: 13px;
+      }
+    }
+  `;
+  document.head.append(guestbookStyle);
 
   // 계좌번호 복사
   document.querySelectorAll("[data-copy]").forEach((button) => {
@@ -34,8 +116,10 @@
         await navigator.clipboard.writeText(
           button.getAttribute("data-copy") || ""
         );
+
         const original = button.textContent;
         button.textContent = "복사됨";
+
         setTimeout(() => {
           button.textContent = original;
         }, 1200);
@@ -45,46 +129,102 @@
     });
   });
 
-// 방명록 열기/닫기
-const guestbookToggle = $(".guestbook-open");
-const guestbookSection = $("#guestbook-form");
+  // 방명록 열기/닫기
+  const guestbookToggle = $(".guestbook-open");
+  const guestbookForm = $("#guestbook-form");
 
-if (guestbookToggle && guestbookSection) {
-  guestbookToggle.addEventListener("click", () => {
-    guestbookSection.hidden = !guestbookSection.hidden;
-  });
-}
+  if (guestbookToggle && guestbookForm) {
+    guestbookToggle.addEventListener("click", () => {
+      guestbookForm.hidden = !guestbookForm.hidden;
+    });
+  }
 
-  // 방명록 불러오기
+  // 이름 입력 문구 변경
+  if (guestbookForm) {
+    const nameLabel = guestbookForm.querySelector(
+      'input[name="name"]'
+    )?.closest("label");
+
+    const nameInput = guestbookForm.querySelector(
+      'input[name="name"]'
+    );
+
+    if (nameLabel && nameInput) {
+      const firstText = Array.from(nameLabel.childNodes).find(
+        (node) =>
+          node.nodeType === Node.TEXT_NODE &&
+          node.textContent.trim()
+      );
+
+      if (firstText) {
+        firstText.textContent = "성함";
+      }
+
+      nameInput.placeholder = "성함을 입력해 주세요";
+      nameInput.setAttribute("aria-label", "성함");
+    }
+  }
+
+  // 방명록 목록 및 페이지 설정
   const guestbookList = $("#guestbook-list");
+  const pageSize = 10;
 
-  async function loadGuestbook() {
+  let guestbookEntries = [];
+  let guestbookPage = 1;
+
+  let pagination = null;
+
+  if (guestbookList) {
+    pagination = document.createElement("nav");
+    pagination.className = "guestbook-pagination";
+    pagination.setAttribute("aria-label", "방명록 페이지");
+    pagination.hidden = true;
+
+    guestbookList.insertAdjacentElement(
+      "afterend",
+      pagination
+    );
+  }
+
+  // 날짜 형식
+  function formatDate(value) {
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}.${month}.${day}`;
+  }
+
+  // 방명록 화면 표시
+  function renderGuestbook() {
     if (!guestbookList) return;
-
-    if (!db) {
-      guestbookList.textContent = "데이터베이스 설정을 확인해 주세요.";
-      return;
-    }
-
-    const { data, error } = await db
-      .from("guestbook")
-      .select("id, name, message, created_at")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      console.error(error);
-      guestbookList.textContent = "방명록을 불러오지 못했습니다.";
-      return;
-    }
 
     guestbookList.replaceChildren();
 
-    if (!data || data.length === 0) {
-      guestbookList.textContent = "첫 번째 축하 메시지를 남겨주세요.";
+    if (!guestbookEntries.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "첫 번째 축하 메시지를 남겨주세요.";
+
+      guestbookList.append(empty);
+
+      if (pagination) pagination.hidden = true;
+
       return;
     }
 
-    data.forEach((entry) => {
+    const start = (guestbookPage - 1) * pageSize;
+
+    const pageEntries = guestbookEntries.slice(
+      start,
+      start + pageSize
+    );
+
+    pageEntries.forEach((entry) => {
       const article = document.createElement("article");
       article.className = "guestbook-entry";
 
@@ -93,107 +233,241 @@ if (guestbookToggle && guestbookSection) {
 
       const message = document.createElement("p");
       message.textContent = entry.message;
+      message.title = entry.message;
 
       const date = document.createElement("time");
       date.dateTime = entry.created_at;
-      date.textContent = new Date(
-        entry.created_at
-      ).toLocaleDateString("ko-KR");
+      date.textContent = formatDate(entry.created_at);
 
       article.append(name, message, date);
+
       guestbookList.append(article);
     });
+
+    renderPagination();
+  }
+
+  // 페이지 이동 버튼
+  function renderPagination() {
+    if (!pagination) return;
+
+    const totalPages = Math.ceil(
+      guestbookEntries.length / pageSize
+    );
+
+    pagination.replaceChildren();
+
+    if (totalPages <= 1) {
+      pagination.hidden = true;
+      return;
+    }
+
+    pagination.hidden = false;
+
+    const previous = document.createElement("button");
+    previous.type = "button";
+    previous.textContent = "이전";
+    previous.disabled = guestbookPage === 1;
+
+    previous.addEventListener("click", () => {
+      if (guestbookPage > 1) {
+        guestbookPage--;
+        renderGuestbook();
+      }
+    });
+
+    pagination.append(previous);
+
+    for (let page = 1; page <= totalPages; page++) {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.textContent = String(page);
+
+      if (page === guestbookPage) {
+        button.setAttribute("aria-current", "page");
+      }
+
+      button.addEventListener("click", () => {
+        guestbookPage = page;
+        renderGuestbook();
+      });
+
+      pagination.append(button);
+    }
+
+    const next = document.createElement("button");
+    next.type = "button";
+    next.textContent = "다음";
+    next.disabled = guestbookPage === totalPages;
+
+    next.addEventListener("click", () => {
+      if (guestbookPage < totalPages) {
+        guestbookPage++;
+        renderGuestbook();
+      }
+    });
+
+    pagination.append(next);
+  }
+
+  // Supabase에서 방명록 불러오기
+  async function loadGuestbook() {
+    if (!guestbookList) return;
+
+    if (!db) {
+      guestbookList.textContent =
+        "데이터베이스 설정을 확인해 주세요.";
+      return;
+    }
+
+    guestbookList.textContent = "방명록을 불러오는 중입니다.";
+
+    const { data, error } = await db
+      .from("guestbook")
+      .select("id, name, message, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error(error);
+
+      guestbookList.textContent =
+        "방명록을 불러오지 못했습니다.";
+
+      if (pagination) pagination.hidden = true;
+
+      return;
+    }
+
+    guestbookEntries = data || [];
+    guestbookPage = 1;
+
+    renderGuestbook();
   }
 
   // 방명록 작성
-  const guestbookForm = $("#guestbook-form");
-
   if (guestbookForm) {
-    guestbookForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+    guestbookForm.addEventListener(
+      "submit",
+      async (event) => {
+        event.preventDefault();
 
-      if (!db) {
-        alert("데이터베이스 설정을 확인해 주세요.");
-        return;
+        if (!db) {
+          alert("데이터베이스 설정을 확인해 주세요.");
+          return;
+        }
+
+        const formData = new FormData(guestbookForm);
+
+        const name = String(
+          formData.get("name") || ""
+        ).trim();
+
+        const message = String(
+          formData.get("message") || ""
+        ).trim();
+
+        if (!name || !message) {
+          alert("성함과 축하 메시지를 입력해 주세요.");
+          return;
+        }
+
+        const button = guestbookForm.querySelector(
+          '[type="submit"]'
+        );
+
+        if (button) button.disabled = true;
+
+        const { error } = await db
+          .from("guestbook")
+          .insert({ name, message });
+
+        if (button) button.disabled = false;
+
+        if (error) {
+          console.error(error);
+          alert("방명록을 등록하지 못했습니다.");
+          return;
+        }
+
+        guestbookForm.reset();
+
+        await loadGuestbook();
+
+        alert("방명록이 등록되었습니다.");
       }
-
-      const formData = new FormData(guestbookForm);
-      const name = String(formData.get("name") || "").trim();
-      const message = String(formData.get("message") || "").trim();
-
-      if (!name || !message) {
-        alert("이름과 내용을 입력해 주세요.");
-        return;
-      }
-
-      const button = guestbookForm.querySelector('[type="submit"]');
-      if (button) button.disabled = true;
-
-      const { error } = await db
-        .from("guestbook")
-        .insert({ name, message });
-
-      if (button) button.disabled = false;
-
-      if (error) {
-        console.error(error);
-        alert("방명록을 등록하지 못했습니다.");
-        return;
-      }
-
-      guestbookForm.reset();
-      await loadGuestbook();
-      alert("방명록이 등록되었습니다.");
-    });
+    );
   }
 
   // 참석 여부 회신
   const rsvpForm = $("#rsvp-form");
 
   if (rsvpForm) {
-    rsvpForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+    rsvpForm.addEventListener(
+      "submit",
+      async (event) => {
+        event.preventDefault();
 
-      if (!db) {
-        alert("데이터베이스 설정을 확인해 주세요.");
-        return;
+        if (!db) {
+          alert("데이터베이스 설정을 확인해 주세요.");
+          return;
+        }
+
+        const formData = new FormData(rsvpForm);
+
+        const name = String(
+          formData.get("name") || ""
+        ).trim();
+
+        const attendance = String(
+          formData.get("attendance") || ""
+        );
+
+        if (
+          !name ||
+          !["참석", "불참"].includes(attendance)
+        ) {
+          alert("성함과 참석 여부를 입력해 주세요.");
+          return;
+        }
+
+        const button = rsvpForm.querySelector(
+          '[type="submit"]'
+        );
+
+        if (button) button.disabled = true;
+
+        const { error } = await db
+          .from("rsvps")
+          .insert({ name, attendance });
+
+        if (button) button.disabled = false;
+
+        if (error) {
+          console.error(error);
+
+          alert(
+            "회신을 보내지 못했습니다. 잠시 후 다시 시도해 주세요."
+          );
+
+          return;
+        }
+
+        rsvpForm.reset();
+
+        alert("참석 여부가 전달되었습니다.");
       }
-
-      const formData = new FormData(rsvpForm);
-      const name = String(formData.get("name") || "").trim();
-      const attendance = String(
-        formData.get("attendance") || ""
-      );
-
-      if (!name || !["참석", "불참"].includes(attendance)) {
-        alert("성함과 참석 여부를 입력해 주세요.");
-        return;
-      }
-
-      const button = rsvpForm.querySelector('[type="submit"]');
-      if (button) button.disabled = true;
-
-      const { error } = await db
-        .from("rsvps")
-        .insert({ name, attendance });
-
-      if (button) button.disabled = false;
-
-      if (error) {
-        console.error(error);
-        alert("회신을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.");
-        return;
-      }
-
-      rsvpForm.reset();
-      alert("참석 여부가 전달되었습니다.");
-    });
+    );
   }
 
   // 카카오 공유 버튼이 있을 때만 실행
   const shareButton = $("#share-button");
 
-  if (shareButton && window.Kakao && cfg.KAKAO_JS_KEY) {
+  if (
+    shareButton &&
+    window.Kakao &&
+    cfg.KAKAO_JS_KEY
+  ) {
     if (!window.Kakao.isInitialized()) {
       window.Kakao.init(cfg.KAKAO_JS_KEY);
     }
@@ -201,17 +475,25 @@ if (guestbookToggle && guestbookSection) {
     shareButton.addEventListener("click", () => {
       window.Kakao.Share.sendDefault({
         objectType: "feed",
+
         content: {
           title: "이재동 · 황은실 전통혼례",
-          description: "2027년 3월 7일 일요일 오후 1시, 경주 황룡원",
-          imageUrl: window.location.origin + window.location.pathname,
+          description:
+            "2027년 3월 7일 일요일 오후 1시, 경주 황룡원",
+
+          imageUrl:
+            window.location.origin +
+            window.location.pathname,
+
           link: {
             mobileWebUrl: window.location.href,
             webUrl: window.location.href
           }
         },
+
         buttons: [{
           title: "청첩장 보기",
+
           link: {
             mobileWebUrl: window.location.href,
             webUrl: window.location.href
