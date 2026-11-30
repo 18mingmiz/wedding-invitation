@@ -69,23 +69,26 @@
       color: #81796e;
     }
 
+    /* 페이지 버튼 */
     .guestbook-pagination {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 7px;
-      margin: 20px 0 4px;
+      gap: 5px;
+      margin: 16px 0 4px;
       flex-wrap: wrap;
     }
 
     .guestbook-pagination button {
-      min-width: 34px;
-      min-height: 34px;
-      padding: 5px 9px;
+      min-width: 25px;
+      min-height: 25px;
+      padding: 3px 6px;
       border: 1px solid rgba(90, 78, 61, 0.35);
       background: transparent;
       color: inherit;
-      font: inherit;
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1;
       cursor: pointer;
     }
 
@@ -100,6 +103,7 @@
       cursor: default;
     }
 
+    /* 모바일 */
     @media (max-width: 480px) {
       .guestbook-entry {
         grid-template-columns: 64px minmax(0, 1fr) auto;
@@ -280,16 +284,13 @@
       article.className = "guestbook-entry";
 
       const name = document.createElement("strong");
-
       name.textContent = entry.name;
 
       const message = document.createElement("p");
-
       message.textContent = entry.message;
       message.title = entry.message;
 
       const date = document.createElement("time");
-
       date.dateTime = entry.created_at;
       date.textContent = formatDate(entry.created_at);
 
@@ -325,12 +326,11 @@
 
     pagination.hidden = false;
 
-    // 이전 버튼
+    // 이전
     const previous = document.createElement("button");
 
     previous.type = "button";
     previous.textContent = "이전";
-
     previous.disabled = guestbookPage === 1;
 
     previous.addEventListener("click", () => {
@@ -364,12 +364,11 @@
       pagination.append(button);
     }
 
-    // 다음 버튼
+    // 다음
     const next = document.createElement("button");
 
     next.type = "button";
     next.textContent = "다음";
-
     next.disabled = guestbookPage === totalPages;
 
     next.addEventListener("click", () => {
@@ -420,7 +419,6 @@
     }
 
     guestbookEntries = data || [];
-
     guestbookPage = 1;
 
     renderGuestbook();
