@@ -45,17 +45,15 @@
     });
   });
 
-  // 방명록 열기/닫기
-  const guestbookToggle = $("#guestbook-toggle");
-  const guestbookSection = $("#guestbook-section");
+// 방명록 열기/닫기
+const guestbookToggle = $(".guestbook-open");
+const guestbookSection = $("#guestbook-form");
 
-  if (guestbookToggle && guestbookSection) {
-    guestbookToggle.addEventListener("click", () => {
-      const hidden = guestbookSection.hidden;
-      guestbookSection.hidden = !hidden;
-      guestbookToggle.setAttribute("aria-expanded", String(hidden));
-    });
-  }
+if (guestbookToggle && guestbookSection) {
+  guestbookToggle.addEventListener("click", () => {
+    guestbookSection.hidden = !guestbookSection.hidden;
+  });
+}
 
   // 방명록 불러오기
   const guestbookList = $("#guestbook-list");
