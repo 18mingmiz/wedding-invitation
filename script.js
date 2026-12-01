@@ -1,3 +1,4 @@
+
 (() => {
   const cfg = window.WEDDING_CONFIG || {};
 
@@ -122,6 +123,25 @@
   `;
 
   document.head.append(guestbookStyle);
+
+  // =====================================
+  // 계좌번호 목록 열기 / 닫기
+  // =====================================
+
+  const accountToggle = $(".account-toggle");
+  const accountList = $(".account-list");
+
+  if (accountToggle && accountList) {
+    accountToggle.addEventListener("click", () => {
+      const isOpen = !accountList.hidden;
+
+      accountList.hidden = isOpen;
+      accountToggle.setAttribute("aria-expanded", String(!isOpen));
+      accountToggle.textContent = isOpen
+        ? "계좌번호 확인하기"
+        : "계좌번호 닫기";
+    });
+  }
 
   // =====================================
   // 계좌번호 복사
