@@ -7,8 +7,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
 .ducks{display:block;width:100%;max-width:none;height:auto;object-fit:cover;margin:0 auto 30px}
 .intro .rule{height:1px;background:var(--line);width:78%;margin:0 auto}
 .intro .date-line,.intro .place-line,.intro .couple,.intro .greeting{margin-left:30px;margin-right:30px}
-.date-line{font-size:13px;letter-spacing:.05em;margin:20px 0 4px}
-.place-line{font-size:13px;margin:0 0 20px}
+.date-line{font-size:18px;letter-spacing:.05em;margin:20px 0 4px}
+.place-line{font-size:18px;margin:0 0 20px}
 .couple{display:flex;justify-content:center;gap:46px;margin:28px auto 42px}
 .person{min-width:90px;text-align:center}
 .portrait-icon{width:72px;height:72px;border-radius:50%;margin:0 auto 10px;overflow:hidden;display:block;background:#F9F5EA}
