@@ -635,3 +635,7 @@ footer p{
   background:var(--line);
   margin:0 auto 40px;
 }
+/* 참석 여부 안내문과 성함 입력칸 간격 */
+.rsvp-section > p{
+  margin-bottom:40px;
+}
