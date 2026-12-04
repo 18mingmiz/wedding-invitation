@@ -115,18 +115,18 @@ body{
 }
 
 .role{
-  font-size:12px;
+  font-size:13px;
   margin:0 0 5px;
   color:var(--muted);
 }
 
 .person-name{
-  font-size:18px;
+  font-size:17px;
   margin:0;
 }
 
 .parents{
-  font-size:12px;
+  font-size:15px;
   margin:3px 0 0;
   color:var(--muted);
 }
@@ -136,7 +136,7 @@ body{
 .greeting{
   width:var(--content-width);
   margin:50px auto;
-  font-size:12px;
+  font-size:13px;
   line-height:3.9;
   word-break:keep-all;
   text-align:center;
