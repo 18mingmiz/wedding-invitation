@@ -172,7 +172,7 @@ body{
 }
 h2{
   width:var(--content-width);
-  font-size:16px;
+  font-size:17px;
   font-weight:400;
   margin:1px auto 40px;
 }
@@ -188,7 +188,7 @@ h2{
 
 .map-section h3,
 .account-list h3{
-  font-size:14px;
+  font-size:17px;
   font-weight:400;
   margin:0 0 12px;
 }
