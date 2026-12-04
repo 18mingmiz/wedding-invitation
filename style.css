@@ -575,3 +575,37 @@ footer p{
     box-shadow:0 2px 24px #0000000a;
   }
 }
+/* 방명록 목록 배치 수정 */
+.guestbook-list{
+  width:var(--content-width);
+  margin:28px auto 0;
+  text-align:left;
+}
+
+.guestbook-entry{
+  display:grid;
+  grid-template-columns:55px minmax(0,1fr) 80px;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+  min-width:0;
+}
+
+.guestbook-entry strong{
+  text-align:left;
+  white-space:nowrap;
+}
+
+.guestbook-entry p{
+  text-align:left;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.guestbook-entry time{
+  text-align:right;
+  white-space:nowrap;
+}
