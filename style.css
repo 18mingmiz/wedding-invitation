@@ -181,7 +181,7 @@ h2{
   width:var(--content-width);
   height:1px;
   background:var(--line);
-  margin:0 auto 34px;
+  margin:0 auto 50px;
 }
 
 /* 오시는 길 */
@@ -213,7 +213,7 @@ h2{
   width:var(--content-width);
   min-height:52px;
   border:1px solid var(--line);
-  margin:32px auto 0;
+  margin:50px auto 0;
   padding:17px 8px;
 }
 
