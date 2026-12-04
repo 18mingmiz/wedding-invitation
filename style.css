@@ -196,7 +196,7 @@ h2{
 .address,
 .map-hint{
   width:var(--content-width);
-  font-size:11px;
+  font-size:12px;
   line-height:2;
   margin:0 auto;
   color:var(--muted);
