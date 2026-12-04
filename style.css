@@ -690,3 +690,7 @@ footer{
 .closing-words{
   margin-bottom:40px;
 }
+/* 방명록 축하 메시지 입력칸 배경색 */
+#guestbook-form textarea{
+  background-color:#f4f1e9 !important;
+}
