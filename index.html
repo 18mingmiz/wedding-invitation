@@ -30,11 +30,17 @@
     <img class="ducks" src="assets/main.jpg?v=5" alt="원앙과 모란 그림">
     <!-- 배경음악 재생 -->
     <div class="music-player">
+      <div class="music-progress-area">
+        <span id="music-current-time">0:00</span>
+        <input id="music-progress" type="range" min="0" max="100" value="0">
+        <span id="music-duration">0:00</span>
+      </div>
+
       <button id="music-toggle" type="button" aria-label="음악 재생" aria-pressed="false">
         <span class="music-play-icon" aria-hidden="true">▶</span>
       </button>
-      <span class="music-label">음악 재생</span>
-      <audio id="wedding-music" src="assets/first-music.mp3" preload="none"></audio>
+
+      <audio id="wedding-music" src="assets/first-music.mp3" preload="metadata"></audio>
     </div>
     <div class="rule"></div>
 
