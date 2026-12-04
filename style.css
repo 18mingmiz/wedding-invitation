@@ -84,7 +84,7 @@ body{
   align-items:flex-start;
   gap:58px;
   width:var(--content-width);
-  margin:46px auto 58px;
+  margin:60px auto 65px;
 }
 
 .person{
