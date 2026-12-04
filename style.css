@@ -686,3 +686,7 @@ footer{
   line-height:2;
   margin-top:20px;
 }
+/* 건강하세요 아래쪽 여백 조정 */
+.closing-words{
+  margin-bottom:40px;
+}
