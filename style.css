@@ -655,3 +655,17 @@ footer p{
 #rsvp-form input[type="text"]{
   background-color:#f4f1e9 !important;
 }
+/* 마지막 인사 영역 수정 */
+.rsvp-section{
+  padding-bottom:42px;
+}
+
+footer{
+  padding-top:30px;
+}
+
+/* 낭군·색시 및 부모님 성함 삭제 */
+.closing-couple,
+.closing-end{
+  display:none;
+}
