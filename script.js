@@ -525,7 +525,6 @@
   const musicIcon = document.querySelector(".music-play-icon");
   const musicProgress = document.getElementById("music-progress");
   const musicCurrentTime = document.getElementById("music-current-time");
-  const musicDuration = document.getElementById("music-duration");
 
   if (weddingMusic && musicToggle) {
 
@@ -557,9 +556,6 @@
       }
     });
 
-    weddingMusic.addEventListener("loadedmetadata", () => {
-      musicDuration.textContent = formatMusicTime(weddingMusic.duration);
-    });
 
     weddingMusic.addEventListener("timeupdate", () => {
       musicCurrentTime.textContent = formatMusicTime(weddingMusic.currentTime);
