@@ -11,18 +11,24 @@
   <meta property="og:title" content="이재동 · 황은실 백년가약">
   <meta property="og:description" content="2027년 3월 7일 일요일 오후 1시 · 경주 황룡원">
   <meta property="og:image" content="assets/main.jpg?v=5">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
 </head>
+
 <body>
 <main class="invitation">
 
+  <!-- 상단 원앙 그림과 혼례 정보 -->
   <section class="intro">
+
     <img class="ducks" src="assets/main.jpg?v=5" alt="원앙과 모란 그림">
+
     <div class="rule"></div>
 
     <p class="date-line">2027년 3월 7일 일요일 오후 1시</p>
@@ -31,6 +37,7 @@
     <div class="rule"></div>
 
     <div class="couple">
+
       <div class="person">
         <div class="portrait-icon groom-icon">
           <img src="assets/groom.jpg?v=5" alt="낭군 사진">
@@ -48,6 +55,7 @@
         <p class="person-name">황은실</p>
         <p class="parents">황문식 · <span style="filter:grayscale(1);">🌼</span> 이미숙</p>
       </div>
+
     </div>
 
     <p class="greeting">
@@ -56,11 +64,15 @@
       부부의 연을 맺고자 하오니<br>
       귀한 걸음으로 함께해 주시면 감사하겠습니다.
     </p>
+
   </section>
 
+  <!-- 첫 번째 웨딩 사진 -->
   <img class="full-photo" src="assets/photo01.jpg" alt="두 사람의 웨딩 사진">
 
+  <!-- 오시는 길 -->
   <section class="map-section">
+
     <h2>오시는 길</h2>
     <div class="thin-rule"></div>
 
@@ -73,11 +85,15 @@
       <a href="tmap://route?goalname=%EA%B2%BD%EC%A3%BC%20%ED%99%A9%EB%A3%A1%EC%9B%90&goalx=129.29006&goaly=35.836834" data-tmap>티맵</a>
       <a href="https://map.naver.com/p/search/경주%20황룡원" target="_blank" rel="noopener">네이버지도</a>
     </div>
+
   </section>
 
+  <!-- 두 번째 웨딩 사진 -->
   <img class="full-photo" src="assets/photo02.jpg" alt="두 사람의 웨딩 사진">
 
+  <!-- 마음 전하실 곳 -->
   <section class="account-section">
+
     <h2>마음 전하실 곳</h2>
     <div class="thin-rule"></div>
 
@@ -91,6 +107,7 @@
     </button>
 
     <div class="account-list" hidden>
+
       <h3>신랑 측</h3>
 
       <div class="account-row">
@@ -130,47 +147,76 @@
         </div>
         <button data-copy="815073-52-154244">복사</button>
       </div>
+
     </div>
   </section>
 
+  <!-- 세 번째 웨딩 사진 -->
   <img class="full-photo" src="assets/photo03.jpg" alt="전통혼례 사진">
 
+  <!-- 방명록 -->
   <section class="guestbook-section">
+
     <h2>두 사람에게 남기는 글</h2>
     <div class="thin-rule"></div>
 
     <button class="guestbook-open" type="button">방명록</button>
 
     <form id="guestbook-form" class="guestbook-form" hidden>
+
       <label>
-        성함
-        <input name="name" maxlength="30" required placeholder="성함을 입력해 주세요">
+        이름
+        <input
+          name="name"
+          maxlength="30"
+          required
+          placeholder="이름을 입력해 주세요"
+        >
       </label>
 
       <label>
         축하 메시지
-        <textarea name="message" maxlength="500" rows="4" required placeholder="축하의 마음을 남겨주세요"></textarea>
+        <textarea
+          name="message"
+          maxlength="500"
+          rows="4"
+          required
+          placeholder="축하의 마음을 남겨주세요"
+        ></textarea>
       </label>
 
       <button type="submit">방명록 남기기</button>
       <p class="form-status" aria-live="polite"></p>
+
     </form>
 
     <div id="guestbook-list" class="guestbook-list">
-      <p class="empty">방명록을 불러오는 중입니다.</p>
+      <p class="empty">방명록을 불러오려면 데이터베이스 설정이 필요합니다.</p>
     </div>
+
   </section>
 
+  <!-- 참석 여부 회신 -->
   <section class="rsvp-section">
+
     <h2>참석 여부 회신</h2>
     <div class="thin-rule"></div>
 
-    <p>원활한 예식 준비를 위해 참석 여부를 알려주시면 감사하겠습니다.</p>
+    <p>
+      원활한 예식 준비를 위해 참석 여부를 알려주시면 감사하겠습니다.
+    </p>
 
     <form id="rsvp-form">
+
       <fieldset class="name-field">
         <legend>성함</legend>
-        <input name="name" maxlength="40" required autocomplete="name" aria-label="성함" placeholder="성함을 입력해 주세요">
+        <input
+          name="name"
+          maxlength="40"
+          required
+          autocomplete="name"
+          aria-label="성함"
+        >
       </fieldset>
 
       <fieldset>
@@ -189,25 +235,36 @@
 
       <button type="submit">회신 보내기</button>
       <p class="form-status" aria-live="polite"></p>
+
     </form>
+
   </section>
 
+  <!-- 마지막 인사 -->
   <footer>
-    <p class="closing-message">보내주신 마음 오래도록 간직하겠습니다.</p>
+
+    <p class="closing-message">
+      보내주신 마음 오래도록 간직하겠습니다.
+    </p>
 
     <div class="closing-couple">
-      <div>
+
+      <div class="closing-person">
         <span>낭군</span>
         <strong>이재동</strong>
+        <small>이영목 · 최현순</small>
       </div>
 
-      <div>
+      <div class="closing-person">
         <span>색시</span>
         <strong>황은실</strong>
+        <small>황문식 · 이미숙</small>
       </div>
+
     </div>
 
     <p class="closing-end">드림</p>
+
   </footer>
 
 </main>
