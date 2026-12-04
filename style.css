@@ -697,9 +697,10 @@ footer{
 /* 배경음악 재생 버튼 */
 .music-player {
   display: flex;
-  flex-direction: column;
+  flex-direction: row-reverse;
   align-items: center;
   gap: 7px;
+  justify-content: center;
   margin: 18px auto 28px;
 }
 
