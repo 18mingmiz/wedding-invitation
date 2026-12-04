@@ -669,3 +669,10 @@ footer{
 .closing-end{
   display:none;
 }
+.closing-words{
+  font-size:16px;
+  line-height:2;
+  margin:20px auto 0;
+  text-align:center;
+  color:var(--ink);
+}
