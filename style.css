@@ -639,3 +639,7 @@ footer p{
 .rsvp-section > p{
   margin-bottom:40px;
 }
+/* 성함 입력칸 위아래 여백 맞춤 */
+.rsvp-section .name-field input{
+  margin-top:-7px;
+}
