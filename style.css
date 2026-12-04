@@ -647,3 +647,11 @@ footer p{
 .rsvp-section .radio{
   transform:translateY(-4px);
 }
+/* 성함 입력칸 배경색 */
+.rsvp-section .name-field input{
+  background:#f4f1e9;
+}
+/* 참석 여부 회신 - 성함 입력칸 배경색 */
+#rsvp-form input[type="text"]{
+  background-color:#f4f1e9 !important;
+}
