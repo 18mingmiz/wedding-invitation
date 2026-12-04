@@ -609,3 +609,11 @@ footer p{
   text-align:right;
   white-space:nowrap;
 }
+/* 방명록 제목 위아래 간격 통일 */
+.guestbook-section{
+  padding-top:58px;
+}
+
+.guestbook-section h2{
+  margin:0 auto 58px;
+}
