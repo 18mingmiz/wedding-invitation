@@ -137,7 +137,7 @@ body{
   width:var(--content-width);
   margin:0 auto;
   font-size:12px;
-  line-height:3;
+  line-height:4.5;
   word-break:keep-all;
   text-align:center;
 }
