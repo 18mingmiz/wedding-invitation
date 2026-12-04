@@ -126,8 +126,8 @@ body{
 }
 
 .parents{
-  font-size:10px;
-  margin:12px 0 0;
+  font-size:12px;
+  margin:3px 0 0;
   color:var(--muted);
 }
 
@@ -140,6 +140,13 @@ body{
   line-height:3;
   word-break:keep-all;
   text-align:center;
+}
+
+.couple-rule{
+  width:var(--content-width);
+  height:1px;
+  background:var(--line);
+  margin:0 auto 48px;
 }
 
 /* 사진 */
