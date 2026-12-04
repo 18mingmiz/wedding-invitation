@@ -1,5 +1,7 @@
 
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
 
 :root{
   --paper:#F9F5EA;
@@ -7,8 +9,7 @@
   --muted:#77756e;
   --line:#c9c8c0;
   --serif:"Gowun Batang","Noto Serif KR",serif;
-  --content-width:390px;
-  --side-space:30px;
+  --content-width:76%;
 }
 
 html{
@@ -32,9 +33,11 @@ body{
   overflow:hidden;
 }
 
+/* 상단 영역 */
+
 .intro{
   text-align:center;
-  padding:0 0 38px;
+  padding:0 0 58px;
 }
 
 .ducks{
@@ -43,43 +46,45 @@ body{
   max-width:none;
   height:auto;
   object-fit:cover;
-  margin:0 auto 25px;
+  margin:0 auto 48px;
 }
 
 .intro .rule{
+  width:var(--content-width);
   height:1px;
   background:var(--line);
-  width:76%;
   margin:0 auto;
 }
 
-.intro .date-line,
-.intro .place-line,
-.intro .couple,
-.intro .greeting{
-  margin-left:var(--side-space);
-  margin-right:var(--side-space);
+.date-line,
+.place-line{
+  width:var(--content-width);
+  margin-left:auto;
+  margin-right:auto;
 }
 
 .date-line{
-  font-size:13px;
+  font-size:15px;
   letter-spacing:.05em;
-  margin-top:17px;
-  margin-bottom:5px;
+  margin-top:28px;
+  margin-bottom:10px;
 }
 
 .place-line{
-  font-size:13px;
+  font-size:15px;
   margin-top:0;
-  margin-bottom:17px;
+  margin-bottom:28px;
 }
+
+/* 낭군과 색시 */
 
 .couple{
   display:flex;
   justify-content:center;
-  gap:42px;
-  margin-top:22px;
-  margin-bottom:34px;
+  align-items:flex-start;
+  gap:58px;
+  width:var(--content-width);
+  margin:46px auto 58px;
 }
 
 .person{
@@ -88,10 +93,10 @@ body{
 }
 
 .portrait-icon{
-  width:64px;
-  height:64px;
+  width:72px;
+  height:72px;
   border-radius:50%;
-  margin:0 auto 8px;
+  margin:0 auto 13px;
   overflow:hidden;
   display:block;
   background:var(--paper);
@@ -110,31 +115,34 @@ body{
 }
 
 .role{
-  font-size:11px;
-  margin:0 0 2px;
+  font-size:12px;
+  margin:0 0 5px;
   color:var(--muted);
 }
 
 .person-name{
-  font-size:16px;
+  font-size:18px;
   margin:0;
 }
 
 .parents{
   font-size:10px;
-  margin:7px 0 0;
+  margin:12px 0 0;
   color:var(--muted);
 }
 
+/* 인사말 */
+
 .greeting{
-  font-size:11px;
-  line-height:2.05;
+  width:var(--content-width);
   margin:0 auto;
-  max-width:360px;
+  font-size:12px;
+  line-height:3;
   word-break:keep-all;
   text-align:center;
-  width:calc(100% - 60px);
 }
+
+/* 사진 */
 
 .full-photo{
   display:block;
@@ -143,94 +151,100 @@ body{
   margin:0;
 }
 
+/* 공통 섹션 */
+
 .map-section,
 .account-section,
 .guestbook-section,
 .rsvp-section{
   text-align:center;
-  padding:38px var(--side-space) 42px;
+  padding:58px 0 64px;
 }
 
 h2{
-  font-size:14px;
+  width:var(--content-width);
+  font-size:16px;
   font-weight:400;
-  margin:0 0 17px;
+  margin:0 auto 25px;
 }
 
 .thin-rule{
-  width:76%;
+  width:var(--content-width);
   height:1px;
   background:var(--line);
-  margin:0 auto 23px;
+  margin:0 auto 34px;
 }
+
+/* 오시는 길 */
 
 .map-section h3,
 .account-list h3{
-  font-size:12px;
+  font-size:14px;
   font-weight:400;
-  margin:0 0 8px;
+  margin:0 0 12px;
 }
 
 .address,
 .map-hint{
-  font-size:10px;
-  line-height:1.8;
-  margin:0;
+  width:var(--content-width);
+  font-size:11px;
+  line-height:2;
+  margin:0 auto;
   color:var(--muted);
 }
 
 .map-hint{
-  margin-top:3px;
+  margin-top:7px;
 }
 
 .map-links{
   display:flex;
   justify-content:space-around;
   align-items:center;
-  width:100%;
-  max-width:var(--content-width);
+  width:var(--content-width);
+  min-height:52px;
   border:1px solid var(--line);
-  margin:19px auto 0;
-  padding:16px 8px;
-  min-height:44px;
+  margin:32px auto 0;
+  padding:17px 8px;
 }
 
 .map-links a{
-  font-size:11px;
+  font-size:12px;
   color:var(--ink);
   text-decoration:none;
   white-space:nowrap;
 }
 
+/* 계좌번호 */
+
 .account-intro{
-  font-size:11px;
-  line-height:1.9;
-  margin:0 0 17px;
+  width:var(--content-width);
+  font-size:12px;
+  line-height:2.3;
+  margin:0 auto 27px;
 }
 
 .account-toggle,
 .guestbook-open{
   display:block;
-  width:100%;
-  max-width:var(--content-width);
-  height:42px;
+  width:var(--content-width);
+  height:48px;
   margin:0 auto;
   background:transparent;
   border:1px solid var(--line);
   color:var(--ink);
-  font:11px var(--serif);
+  font:12px var(--serif);
   cursor:pointer;
 }
 
 .account-list{
-  width:100%;
-  max-width:var(--content-width);
-  margin:17px auto 0;
+  width:var(--content-width);
+  margin:28px auto 0;
   text-align:left;
 }
 
 .account-list h3{
-  margin:19px 0 7px;
+  margin:27px 0 12px;
 }
 
 .account-row{
@@ -238,49 +252,50 @@ h2{
   justify-content:space-between;
   align-items:center;
   border-top:1px solid var(--line);
-  padding:11px 2px;
+  padding:16px 3px;
 }
 
 .account-row div{
   display:grid;
-  gap:3px;
+  gap:5px;
 }
 
 .account-row b{
-  font-size:11px;
+  font-size:12px;
   font-weight:400;
 }
 
 .account-row span,
 .account-row small{
-  font-size:10px;
+  font-size:11px;
   color:var(--muted);
 }
 
 .account-row button{
   border:1px solid var(--line);
   background:transparent;
-  padding:6px 10px;
+  padding:8px 13px;
   color:var(--ink);
-  font:10px var(--serif);
+  font:11px var(--serif);
+  cursor:pointer;
 }
+
+/* 방명록 */
 
 .guestbook-section{
-  padding-top:38px;
+  padding-top:58px;
 }
 
-.guestbook-form,
-.rsvp-section form{
-  width:100%;
-  max-width:var(--content-width);
-  margin:18px auto 0;
+.guestbook-form{
+  width:var(--content-width);
+  margin:30px auto 0;
   text-align:left;
 }
 
 label{
   display:block;
-  font-size:11px;
-  margin:0 0 12px;
+  font-size:12px;
+  margin:0 0 17px;
 }
 
 input,
@@ -288,13 +303,13 @@ textarea,
 select{
   display:block;
   width:100%;
-  margin-top:6px;
-  padding:10px;
+  margin-top:9px;
+  padding:13px;
   border:1px solid var(--line);
   border-radius:0;
   background:#f1f0ea;
   color:var(--ink);
-  font:11px var(--serif);
+  font:12px var(--serif);
 }
 
 textarea{
@@ -304,78 +319,157 @@ textarea{
 form button[type=submit]{
   display:block;
   width:100%;
-  min-height:42px;
-  padding:10px;
+  min-height:48px;
+  padding:13px;
   border:1px solid var(--ink);
   background:transparent;
   color:var(--ink);
-  font:11px var(--serif);
+  font:12px var(--serif);
   cursor:pointer;
 }
 
 .form-status{
-  font-size:10px;
+  font-size:11px;
   color:var(--muted);
-  min-height:16px;
+  min-height:18px;
 }
 
 .guestbook-list{
-  width:100%;
-  max-width:var(--content-width);
-  margin:17px auto 0;
+  width:var(--content-width);
+  margin:28px auto 0;
   text-align:left;
 }
 
-.guest-entry{
-  border-top:1px solid var(--line);
-  padding:11px 2px;
-}
-
-.guest-entry strong{
-  font-size:11px;
-  font-weight:400;
-}
-
-.guest-entry time{
-  float:right;
-  font-size:9px;
-  color:var(--muted);
-}
-
-.guest-entry p{
-  font-size:11px;
-  line-height:1.7;
-  margin:7px 0 0;
-  white-space:pre-wrap;
-}
-
 .empty{
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+}
+
+/* script.js에서 생성하는 방명록 항목 */
+
+.guestbook-entry{
+  display:grid;
+  grid-template-columns:minmax(55px,.22fr) minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+  min-width:0;
+}
+
+.guestbook-entry strong,
+.guestbook-entry p,
+.guestbook-entry time{
+  margin:0;
+  min-width:0;
+}
+
+.guestbook-entry strong,
+.guestbook-entry p{
+  font-size:12px;
+}
+
+.guestbook-entry strong{
+  font-weight:400;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.guestbook-entry p{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  line-height:1.7;
+}
+
+.guestbook-entry time{
+  white-space:nowrap;
   font-size:10px;
   color:var(--muted);
+}
+
+.guestbook-pagination{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  width:var(--content-width);
+  margin:22px auto 0;
+  flex-wrap:wrap;
+}
+
+.guestbook-pagination button{
+  min-width:27px;
+  min-height:27px;
+  padding:4px 7px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:11px;
+  line-height:1;
+  cursor:pointer;
+}
+
+.guestbook-pagination button[aria-current="page"]{
+  background:#75664f;
+  color:#fff;
+  border-color:#75664f;
+}
+
+.guestbook-pagination span{
+  font-size:11px;
+  color:var(--muted);
+  padding:0 2px;
+}
+
+/* 참석 여부 */
+
+.rsvp-section{
+  padding-top:62px;
+}
+
+.rsvp-section>p{
+  width:var(--content-width);
+  font-size:11px;
+  line-height:2.2;
+  color:var(--muted);
+  margin:0 auto 28px;
+}
+
+.rsvp-section form{
+  width:var(--content-width);
+  margin:0 auto;
   text-align:center;
 }
 
 fieldset{
   width:100%;
   border:1px solid var(--line);
-  padding:10px 12px;
-  margin:0 0 12px;
+  padding:15px 12px;
+  margin:0 0 17px;
   text-align:center;
 }
 
 legend{
-  font-size:11px;
-  padding:0 5px;
+  font-size:12px;
+  padding:0 7px;
   margin:0 auto;
+}
+
+.rsvp-section .name-field input{
+  text-align:center;
 }
 
 .radio{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
-  margin:3px 12px 0;
-  font-size:11px;
+  gap:7px;
+  margin:5px 14px 0;
+  font-size:12px;
 }
 
 .radio input{
@@ -383,104 +477,79 @@ legend{
   margin:0;
 }
 
-.rsvp-section>p{
-  font-size:10px;
-  line-height:1.8;
-  color:var(--muted);
-  margin:0 auto;
-  max-width:var(--content-width);
-}
-
-.rsvp-section form{
-  text-align:center;
-}
-
-.rsvp-section .name-field input{
-  text-align:center;
-}
-
 .rsvp-section .form-status{
   text-align:center;
 }
 
+/* 마지막 인사 */
+
 footer{
   text-align:center;
-  padding:31px 24px 38px;
+  padding:60px 0 70px;
 }
 
 footer p{
-  font-size:11px;
-  line-height:1.9;
+  font-size:12px;
+  line-height:2;
   margin:0;
 }
 
 .closing-message{
-  margin-bottom:20px;
+  width:var(--content-width);
+  margin:0 auto 38px;
 }
 
 .closing-couple{
   display:flex;
   justify-content:center;
-  gap:52px;
-  margin:0 auto 16px;
+  align-items:flex-start;
+  gap:58px;
+  width:var(--content-width);
+  margin:0 auto 32px;
 }
 
-.closing-couple div{
+.closing-person{
   display:flex;
   flex-direction:column;
-  gap:5px;
-  min-width:70px;
+  align-items:center;
+  gap:8px;
+  min-width:90px;
 }
 
-.closing-couple span{
+.closing-person span{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.closing-person strong{
+  font-size:16px;
+  font-weight:400;
+}
+
+.closing-person small{
   font-size:10px;
   color:var(--muted);
 }
 
-.closing-couple strong{
-  font-size:12px;
-  font-weight:400;
-}
-
 .closing-end{
-  font-size:11px;
+  font-size:13px;
 }
 
-.footer-date{
-  letter-spacing:.12em;
-  margin:10px 0 25px;
-}
+/* 공유 버튼 */
 
 #share-button{
   border:1px solid var(--line);
   background:transparent;
-  padding:12px 20px;
+  padding:14px 22px;
   color:var(--ink);
-  font:11px var(--serif);
+  font:12px var(--serif);
 }
 
 [hidden]{
   display:none!important;
 }
 
-/* PC와 모바일의 글자 크기·간격·정렬을 동일하게 유지 */
-
-.guestbook-entry strong,
-.guestbook-entry p{
-  font-size:11px!important;
-}
-
-.guestbook-entry time{
-  font-size:9px!important;
-}
-
-.guestbook-pagination button{
-  font-size:10px!important;
-}
-
-.guestbook-pagination span{
-  font-size:10px!important;
-}
+/* PC에서도 모바일과 동일한 글자 크기 및 간격 유지 */
 
 @media(min-width:600px){
   body{
