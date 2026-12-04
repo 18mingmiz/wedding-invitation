@@ -757,3 +757,46 @@ footer{
   min-width: 0;
   transform: translateY(-3px);
 }
+#music-progress {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+#music-progress::-webkit-slider-runnable-track {
+  height: 1px;
+  background: #aaa69d;
+  border: none;
+}
+
+#music-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #66645f;
+  border: none;
+  margin-top: -4.5px;
+}
+
+#music-progress::-moz-range-track {
+  height: 1px;
+  background: #aaa69d;
+  border: none;
+}
+
+#music-progress::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #66645f;
+  border: none;
+}
+#music-progress {
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
