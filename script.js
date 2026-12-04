@@ -79,7 +79,8 @@
       justify-content: center;
       align-items: center;
       gap: 5px;
-      margin: 16px 0 4px;
+      width: var(--content-width);
+      margin: 44px auto 0;
       flex-wrap: wrap;
     }
 
@@ -97,9 +98,9 @@
     }
 
     .guestbook-pagination button[aria-current="page"] {
-      background: #75664f;
+      background: #a99d89;
       color: #fff;
-      border-color: #75664f;
+      border-color: #a99d89;
     }
 
     .guestbook-pagination span {
