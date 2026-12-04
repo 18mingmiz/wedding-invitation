@@ -37,7 +37,7 @@ body{
 
 .intro{
   text-align:center;
-  padding:0 0 64px;
+  padding:0 0 20px;
 }
 
 .ducks{
@@ -135,7 +135,7 @@ body{
 
 .greeting{
   width:var(--content-width);
-  margin:0 auto;
+  margin:30px auto;
   font-size:12px;
   line-height:3.9;
   word-break:keep-all;
