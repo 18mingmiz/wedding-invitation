@@ -617,3 +617,6 @@ footer p{
 .guestbook-section h2{
   margin:0 auto 58px;
 }
+.guestbook-open{
+  font-size:15px;
+}
