@@ -519,6 +519,45 @@
       });
     });
   }
+// 배경음악 재생 및 일시정지
+const weddingMusic = document.getElementById("wedding-music");
+const musicToggle = document.getElementById("music-toggle");
+const musicIcon = document.querySelector(".music-play-icon");
+const musicLabel = document.querySelector(".music-label");
 
+if (weddingMusic && musicToggle) {
+  musicToggle.addEventListener("click", async () => {
+    if (weddingMusic.paused) {
+      try {
+        await weddingMusic.play();
+      } catch (error) {
+        musicLabel.textContent = "음악을 재생할 수 없습니다";
+      }
+    } else {
+      weddingMusic.pause();
+    }
+  });
+
+  weddingMusic.addEventListener("play", () => {
+    musicIcon.textContent = "Ⅱ";
+    musicLabel.textContent = "음악 재생 중";
+    musicToggle.setAttribute("aria-label", "음악 일시정지");
+    musicToggle.setAttribute("aria-pressed", "true");
+  });
+
+  weddingMusic.addEventListener("pause", () => {
+    musicIcon.textContent = "▶";
+    musicLabel.textContent = "음악 재생";
+    musicToggle.setAttribute("aria-label", "음악 재생");
+    musicToggle.setAttribute("aria-pressed", "false");
+  });
+
+  weddingMusic.addEventListener("ended", () => {
+    musicIcon.textContent = "▶";
+    musicLabel.textContent = "음악 재생";
+    musicToggle.setAttribute("aria-label", "음악 재생");
+    musicToggle.setAttribute("aria-pressed", "false");
+  });
+}
   loadGuestbook();
 })();
