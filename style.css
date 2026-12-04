@@ -643,3 +643,7 @@ footer p{
 .rsvp-section .name-field input{
   margin-top:-7px;
 }
+/* 참석 여부 선택 버튼 위로 이동 */
+.rsvp-section .radio{
+  transform:translateY(-4px);
+}
