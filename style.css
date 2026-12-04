@@ -137,7 +137,7 @@ body{
   width:var(--content-width);
   margin:0 auto;
   font-size:12px;
-  line-height:4.5;
+  line-height:5.5;
   word-break:keep-all;
   text-align:center;
 }
@@ -146,7 +146,7 @@ body{
   width:var(--content-width);
   height:1px;
   background:var(--line);
-  margin:0 auto 48px;
+  margin:0 auto 70px;
 }
 
 /* 사진 */
