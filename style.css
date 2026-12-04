@@ -704,16 +704,30 @@ footer{
 }
 
 #music-toggle {
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
   background: transparent;
   color: var(--ink);
+  appearance: none;
+  -webkit-appearance: none;
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
+}
+
+.music-play-icon {
+  line-height: 1;
+}
+
+.music-play-icon {
+  line-height: 1;
 }
 
 .music-label {
