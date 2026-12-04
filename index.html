@@ -28,7 +28,14 @@
   <section class="intro">
 
     <img class="ducks" src="assets/main.jpg?v=5" alt="원앙과 모란 그림">
-
+    <!-- 배경음악 재생 -->
+    <div class="music-player">
+      <button id="music-toggle" type="button" aria-label="음악 재생" aria-pressed="false">
+        <span class="music-play-icon" aria-hidden="true">▶</span>
+      </button>
+      <span class="music-label">음악 재생</span>
+      <audio id="wedding-music" src="assets/first-music.mp3" preload="none"></audio>
+    </div>
     <div class="rule"></div>
 
     <p class="date-line">2027년 3월 7일 일요일 오후 1시</p>
