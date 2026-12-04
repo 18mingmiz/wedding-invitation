@@ -626,3 +626,12 @@ footer p{
 .guestbook-section .guestbook-list{
   margin-top:58px;
 }
+/* 참석 여부 회신 위쪽 구분선 */
+.rsvp-section::before{
+  content:"";
+  display:block;
+  width:var(--content-width);
+  height:1px;
+  background:var(--line);
+  margin:0 auto 40px;
+}
