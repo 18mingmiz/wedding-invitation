@@ -25,16 +25,19 @@
 
   guestbookStyle.textContent = `
     .guestbook-list {
-      width: 100%;
+      width: var(--content-width);
+      margin: 28px auto 0;
+      text-align: left;
     }
 
     .guestbook-entry {
       display: grid;
-      grid-template-columns: minmax(65px, 0.22fr) minmax(0, 1fr) auto;
+      grid-template-columns: 55px minmax(0, 1fr) 80px;
       align-items: center;
-      gap: 12px;
-      padding: 13px 0;
+      gap: 0;
+      padding: 15px 0;
       border-bottom: 1px solid rgba(90, 78, 61, 0.18);
+      width: 100%;
       min-width: 0;
     }
 
@@ -52,12 +55,12 @@
 
     .guestbook-entry strong {
       font-weight: 700;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      text-align: left;
       white-space: nowrap;
     }
 
     .guestbook-entry p {
+      text-align: left;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -65,6 +68,7 @@
     }
 
     .guestbook-entry time {
+      text-align: right;
       white-space: nowrap;
       font-size: 12px;
       color: #81796e;
@@ -106,18 +110,9 @@
 
     @media (max-width: 480px) {
       .guestbook-entry {
-        grid-template-columns: 64px minmax(0, 1fr) auto;
-        gap: 7px;
-        padding: 11px 0;
-      }
-
-      .guestbook-entry strong,
-      .guestbook-entry p {
-        font-size: 13px;
-      }
-
-      .guestbook-entry time {
-        font-size: 10px;
+        grid-template-columns: 55px minmax(0, 1fr) 80px;
+        gap: 0;
+        padding: 15px 0;
       }
     }
   `;
