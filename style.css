@@ -754,4 +754,5 @@ footer{
 #music-progress {
   flex: 1;
   min-width: 0;
+  transform: translateY(-3px);
 }
