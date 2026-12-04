@@ -617,6 +617,12 @@ footer p{
 .guestbook-section h2{
   margin:0 auto 58px;
 }
+.guestbook-section .thin-rule{
+  margin-bottom:58px;
+}
 .guestbook-open{
   font-size:15px;
+}
+.guestbook-section .guestbook-list{
+  margin-top:58px;
 }
