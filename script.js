@@ -519,45 +519,40 @@
       });
     });
   }
-// 배경음악 재생 및 일시정지
-const weddingMusic = document.getElementById("wedding-music");
-const musicToggle = document.getElementById("music-toggle");
-const musicIcon = document.querySelector(".music-play-icon");
-const musicLabel = document.querySelector(".music-label");
+  // 배경음악 자동 재생 및 재생/일시정지
+  const weddingMusic = document.getElementById("wedding-music");
+  const musicToggle = document.getElementById("music-toggle");
+  const musicIcon = document.querySelector(".music-play-icon");
+  const musicLabel = document.querySelector(".music-label");
 
-if (weddingMusic && musicToggle) {
-  musicToggle.addEventListener("click", async () => {
-    if (weddingMusic.paused) {
-      try {
-        await weddingMusic.play();
-      } catch (error) {
-        musicLabel.textContent = "음악을 재생할 수 없습니다";
-      }
-    } else {
-      weddingMusic.pause();
+  if (weddingMusic && musicToggle) {
+    function updateMusicButton(isPlaying) {
+      musicIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+      musicLabel.textContent = isPlaying ? "음악 재생 중" : "음악 재생";
+      musicToggle.setAttribute("aria-label", isPlaying ? "음악 일시정지" : "음악 재생");
+      musicToggle.setAttribute("aria-pressed", String(isPlaying));
     }
-  });
 
-  weddingMusic.addEventListener("play", () => {
-    musicIcon.textContent = "Ⅱ";
-    musicLabel.textContent = "음악 재생 중";
-    musicToggle.setAttribute("aria-label", "음악 일시정지");
-    musicToggle.setAttribute("aria-pressed", "true");
-  });
+    musicToggle.addEventListener("click", async () => {
+      if (weddingMusic.paused) {
+        try {
+          await weddingMusic.play();
+        } catch (error) {
+          musicLabel.textContent = "음악을 재생할 수 없습니다";
+        }
+      } else {
+        weddingMusic.pause();
+      }
+    });
 
-  weddingMusic.addEventListener("pause", () => {
-    musicIcon.textContent = "▶";
-    musicLabel.textContent = "음악 재생";
-    musicToggle.setAttribute("aria-label", "음악 재생");
-    musicToggle.setAttribute("aria-pressed", "false");
-  });
+    weddingMusic.addEventListener("play", () => updateMusicButton(true));
+    weddingMusic.addEventListener("pause", () => updateMusicButton(false));
+    weddingMusic.addEventListener("ended", () => updateMusicButton(false));
 
-  weddingMusic.addEventListener("ended", () => {
-    musicIcon.textContent = "▶";
-    musicLabel.textContent = "음악 재생";
-    musicToggle.setAttribute("aria-label", "음악 재생");
-    musicToggle.setAttribute("aria-pressed", "false");
-  });
-}
+    // 페이지 진입 시 자동 재생 시도
+    weddingMusic.play().catch(() => {
+      updateMusicButton(false);
+    });
+  }
   loadGuestbook();
 })();
