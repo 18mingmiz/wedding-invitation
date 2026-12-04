@@ -232,7 +232,13 @@ h2{
   line-height:2.3;
   margin:0 auto 47px;
 }
+.account-section{
+  padding-top:40px;
+}
 
+.account-section h2{
+  margin-bottom:40px;
+}
 .account-toggle,
 .guestbook-open{
   display:block;
