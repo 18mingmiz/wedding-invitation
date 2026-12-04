@@ -676,3 +676,13 @@ footer{
   text-align:center;
   color:var(--ink);
 }
+/* 마지막 인사 글자 크기 확대 */
+.closing-message{
+  font-size:15px;
+}
+
+.closing-words{
+  font-size:17px;
+  line-height:2;
+  margin-top:20px;
+}
