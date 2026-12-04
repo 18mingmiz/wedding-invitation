@@ -519,17 +519,29 @@
       });
     });
   }
-  // 배경음악 자동 재생 및 재생/일시정지
+  // 배경음악 자동 재생 및 플레이어 제어
   const weddingMusic = document.getElementById("wedding-music");
   const musicToggle = document.getElementById("music-toggle");
   const musicIcon = document.querySelector(".music-play-icon");
-  const musicLabel = document.querySelector(".music-label");
+  const musicProgress = document.getElementById("music-progress");
+  const musicCurrentTime = document.getElementById("music-current-time");
+  const musicDuration = document.getElementById("music-duration");
 
   if (weddingMusic && musicToggle) {
+
+    function formatMusicTime(seconds) {
+      if (!Number.isFinite(seconds)) return "0:00";
+      const minutes = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${minutes}:${String(secs).padStart(2, "0")}`;
+    }
+
     function updateMusicButton(isPlaying) {
       musicIcon.textContent = isPlaying ? "Ⅱ" : "▶";
-      musicLabel.textContent = isPlaying ? "음악 재생 중" : "음악 재생";
-      musicToggle.setAttribute("aria-label", isPlaying ? "음악 일시정지" : "음악 재생");
+      musicToggle.setAttribute(
+        "aria-label",
+        isPlaying ? "음악 일시정지" : "음악 재생"
+      );
       musicToggle.setAttribute("aria-pressed", String(isPlaying));
     }
 
@@ -538,16 +550,40 @@
         try {
           await weddingMusic.play();
         } catch (error) {
-          musicLabel.textContent = "음악을 재생할 수 없습니다";
+          updateMusicButton(false);
         }
       } else {
         weddingMusic.pause();
       }
     });
 
+    weddingMusic.addEventListener("loadedmetadata", () => {
+      musicDuration.textContent = formatMusicTime(weddingMusic.duration);
+    });
+
+    weddingMusic.addEventListener("timeupdate", () => {
+      musicCurrentTime.textContent = formatMusicTime(weddingMusic.currentTime);
+
+      if (Number.isFinite(weddingMusic.duration)) {
+        musicProgress.value =
+          (weddingMusic.currentTime / weddingMusic.duration) * 100;
+      }
+    });
+
+    musicProgress.addEventListener("input", () => {
+      if (Number.isFinite(weddingMusic.duration)) {
+        weddingMusic.currentTime =
+          (musicProgress.value / 100) * weddingMusic.duration;
+      }
+    });
+
     weddingMusic.addEventListener("play", () => updateMusicButton(true));
     weddingMusic.addEventListener("pause", () => updateMusicButton(false));
-    weddingMusic.addEventListener("ended", () => updateMusicButton(false));
+    weddingMusic.addEventListener("ended", () => {
+      updateMusicButton(false);
+      musicProgress.value = 0;
+      musicCurrentTime.textContent = "0:00";
+    });
 
     // 페이지 진입 시 자동 재생 시도
     weddingMusic.play().catch(() => {
