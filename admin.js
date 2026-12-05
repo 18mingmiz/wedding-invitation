@@ -19,14 +19,19 @@
   #rows {
   margin-top: 30px;
 }
-    .guest-entry {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      text-align: left;
-      padding: 5px 0;
-    }
+.guest-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 8px 0;
+  border-bottom: 1px solid #d8d3c8;
+}
+
+.guest-entry:last-child {
+  border-bottom: none;
+}
 
     .rsvp-entry-left {
       display: flex;
@@ -53,7 +58,7 @@
       text-align: right;
       white-space: nowrap;
       flex-shrink: 0;
-      font-size: 7px;
+      font-size: 13px;
     }
 
     @media (max-width: 480px) {
@@ -63,11 +68,11 @@
 
       .rsvp-entry-left strong,
       .rsvp-entry-left span {
-        font-size: 15px;
+        font-size: 12px;
       }
 
       .guest-entry time {
-        font-size: 7px;
+        font-size: 10px;
       }
     }
   `;
