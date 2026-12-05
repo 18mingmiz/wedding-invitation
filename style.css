@@ -46,7 +46,8 @@ body{
   max-width:none;
   height:auto;
   object-fit:cover;
-  margin:0 auto 48px;
+  margin:0 auto 30px;
+  margin-top:30px;
 }
 
 .intro .rule{
