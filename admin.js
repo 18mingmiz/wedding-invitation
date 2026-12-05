@@ -16,6 +16,9 @@
   // 회신 목록 정렬 디자인
   const style = document.createElement("style");
   style.textContent = `
+  #rows {
+  margin-top: 30px;
+}
     .guest-entry {
       display: flex;
       justify-content: space-between;
@@ -49,6 +52,7 @@
       text-align: right;
       white-space: nowrap;
       flex-shrink: 0;
+      font-size: 7px;
     }
 
     @media (max-width: 480px) {
@@ -62,7 +66,7 @@
       }
 
       .guest-entry time {
-        font-size: 10px;
+        font-size: 7px;
       }
     }
   `;
