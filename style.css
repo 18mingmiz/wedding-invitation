@@ -802,8 +802,9 @@ footer{
   background: transparent;
 }
 .parent-flower {
-  width: 16px;
-  height: 16px;
+  width: 13px;
+  height: 17px;
   object-fit: contain;
   vertical-align: middle;
+  vertical-align: -3px;
 }
