@@ -25,6 +25,7 @@
       align-items: center;
       gap: 12px;
       text-align: left;
+      padding: 5px 0;
     }
 
     .rsvp-entry-left {
@@ -36,7 +37,7 @@
     }
 
     .rsvp-entry-left strong {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 400;
       white-space: nowrap;
     }
@@ -62,7 +63,7 @@
 
       .rsvp-entry-left strong,
       .rsvp-entry-left span {
-        font-size: 13px;
+        font-size: 15px;
       }
 
       .guest-entry time {
